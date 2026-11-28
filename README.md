@@ -1,75 +1,62 @@
-﻿# LeelaVideoDownloader
+# LeelaVideoDownloader
 
-A free Flutter-based video downloader powered by yt-dlp and FFmpeg.
+A Flutter video downloader for Windows and Android, using yt-dlp and FFmpeg.
 
 ## Features
 
-- Download videos using yt-dlp
-- Select video quality: Best, 2160p, 1440p, 1080p, 720p and 480p
-- Preview video information before downloading
-- Choose a custom download folder
-- Merge video and audio using FFmpeg
-- Simple Flutter user interface
+- Preview video title, thumbnail, uploader, and duration before downloading
+- Select Best available, 2160p, 1440p, 1080p, 720p, or 480p
+- Best available selects MKV for 1440p and higher, and MP4 for lower resolutions
+- Extract audio as MP3 at 320 kbps
+- Encode AVI with MPEG-4/Xvid video and MP3 audio for older TV/DVD players
+- Choose the save folder
+- Show a download summary with title, selected quality, format, exact saved path, and status
+- Report download progress and errors
+- Use yt-dlp Android integration and bundled FFmpeg on Android
 
 ## Requirements
 
-- Flutter SDK
-- Dart SDK
-- Windows 10/11 for Windows build
-- yt-dlp
-- FFmpeg and FFprobe
+- Flutter SDK and Dart SDK
+- Windows 10 or newer for Windows builds
+- yt-dlp and FFmpeg for Windows
+- Android Studio and Android SDK for Android builds
 
-## Tools Setup (Windows)
+## Windows tools setup
 
-The yt-dlp and FFmpeg binaries are not included in this repository.
+The Windows yt-dlp and FFmpeg binaries are not included. Download them from their official project pages and place them here:
 
-Download yt-dlp:
-https://github.com/yt-dlp/yt-dlp/releases
+```text
+tools/
+  yt-dlp.exe
+  ffmpeg/
+    ffmpeg.exe
+    ffprobe.exe
+```
 
-Download FFmpeg:
-https://ffmpeg.org/download.html
+- yt-dlp: https://github.com/yt-dlp/yt-dlp/releases
+- FFmpeg: https://ffmpeg.org/download.html
 
-Place the files in these locations:
+## Run and build
 
-    tools/
-      yt-dlp.exe
-      ffmpeg/
-        ffmpeg.exe
-        ffprobe.exe
+```powershell
+flutter pub get
+flutter run -d windows
+flutter build windows --release
+```
 
-## Getting Started
+For Android:
 
-Clone the repository:
+```powershell
+flutter build apk --release
+```
 
-    git clone https://github.com/sunkaraleela-hash/LeelaVideoDownloader.git
-    cd LeelaVideoDownloader
+The Windows release output is a folder containing the executable and its Flutter runtime files. Keep the files together when distributing the app.
 
-Install dependencies:
+## Status
 
-    flutter pub get
-
-Run on Windows:
-
-    flutter run -d windows
-
-## Build
-
-    flutter build windows
-
-## Project Status
-
-Version: 1.0.0
-
-Windows build: Tested.
-
-Android and other platform builds: Not yet verified.
+- Windows: tested; a Windows download completed successfully and displayed its exact save path.
+- Android: source integration is included; build status depends on the local Android toolchain.
 
 ## Disclaimer
 
-This project is intended for lawful downloading only. Users are responsible for respecting copyright, website terms of service, and applicable laws.
-
-## Acknowledgements
-
-- Flutter
-- yt-dlp
-- FFmpeg
+Use this app only for videos you have permission to download. Users are responsible for respecting copyright and website terms.
