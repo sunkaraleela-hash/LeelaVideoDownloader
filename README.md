@@ -1,6 +1,6 @@
 # LeelaVideoDownloader
 
-A Flutter video downloader for Windows and Android, using yt-dlp and FFmpeg.
+Version 1.2.0. A Flutter video downloader for Windows and Android using yt-dlp and FFmpeg.
 
 ## Features
 
@@ -14,16 +14,15 @@ A Flutter video downloader for Windows and Android, using yt-dlp and FFmpeg.
 - Report download progress and errors
 - Use yt-dlp Android integration and bundled FFmpeg on Android
 
-## Requirements
+## Windows release
 
-- Flutter SDK and Dart SDK
-- Windows 10 or newer for Windows builds
-- yt-dlp and FFmpeg for Windows
-- Android Studio and Android SDK for Android builds
+Download and extract `LeelaVideoDownloader-v1.2.0-Windows.zip`, then run `leelavideodownloader.exe`. Keep the `tools` folder beside the executable. The release archive includes yt-dlp and FFmpeg.
 
-## Windows tools setup
+## Build from source
 
-The Windows yt-dlp and FFmpeg binaries are not included. Download them from their official project pages and place them here:
+Requirements: Flutter SDK, Dart SDK, Visual Studio with C++ desktop tools, yt-dlp, and FFmpeg.
+
+Place the Windows tools here before running the app from source:
 
 ```text
 tools/
@@ -33,29 +32,19 @@ tools/
     ffprobe.exe
 ```
 
-- yt-dlp: https://github.com/yt-dlp/yt-dlp/releases
-- FFmpeg: https://ffmpeg.org/download.html
-
-## Run and build
-
 ```powershell
 flutter pub get
 flutter run -d windows
 flutter build windows --release
 ```
 
-For Android:
+Android build:
 
 ```powershell
 flutter build apk --release
 ```
 
-The Windows release output is a folder containing the executable and its Flutter runtime files. Keep the files together when distributing the app.
-
-## Status
-
-- Windows: tested; a Windows download completed successfully and displayed its exact save path.
-- Android: source integration is included; build status depends on the local Android toolchain.
+Windows: release build completed and a video download was verified successfully.
 
 ## Disclaimer
 
