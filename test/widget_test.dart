@@ -1,31 +1,26 @@
-﻿// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
 import 'package:leelavideodownloader/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
+  testWidgets('renders the downloader form', (WidgetTester tester) async {
     await tester.pumpWidget(const LeelaVideoDownloaderApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text('Leela Video Downloader'), findsWidgets);
+    expect(find.byType(TextField), findsOneWidget);
+    expect(find.text('Video Quality'), findsOneWidget);
+    expect(find.text('Preview Video'), findsOneWidget);
+    expect(find.text('Download Video'), findsOneWidget);
+    expect(find.text('Choose save folder'), findsOneWidget);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  testWidgets('quality dropdown offers every format', (WidgetTester tester) async {
+    await tester.pumpWidget(const LeelaVideoDownloaderApp());
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    await tester.tap(find.byType(DropdownButtonFormField<String>));
+    await tester.pumpAndSettle();
+
+    expect(find.text('MP3 only — 320 kbps'), findsOneWidget);
+    expect(find.text('AVI — older TV/DVD players'), findsOneWidget);
   });
 }
-

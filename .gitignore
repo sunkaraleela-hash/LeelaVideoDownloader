@@ -51,6 +51,9 @@ app.*.map.json
 downloads/
 tools/
 leelavideodownloader/
+*.backup
+*.before-engine-restore
+android_download_error.txt
 
 # Flutter generated files
 .dart_tool/

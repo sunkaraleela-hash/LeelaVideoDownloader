@@ -1,6 +1,6 @@
 # LeelaVideoDownloader
 
-Version 1.2.0. A Flutter video downloader for Windows and Android using yt-dlp and FFmpeg.
+Version 1.2.1. A Flutter video downloader for Windows and Android using yt-dlp and FFmpeg.
 
 ## Features
 
@@ -16,7 +16,11 @@ Version 1.2.0. A Flutter video downloader for Windows and Android using yt-dlp a
 
 ## Windows release
 
-Download and extract `LeelaVideoDownloader-v1.2.0-Windows.zip`, then run `leelavideodownloader.exe`. Keep the `tools` folder beside the executable. The release archive includes yt-dlp and FFmpeg.
+Download and extract `LeelaVideoDownloader-v1.2.1-Windows.zip`, then run `leelavideodownloader.exe`. Keep the `tools` folder beside the executable. The release archive includes yt-dlp and FFmpeg.
+
+## Android release
+
+Download and install `LeelaVideoDownloader-v1.2.1-Android.apk`. Downloads are saved to `Downloads/LeelaVideoDownloader` by default; you can choose another folder in the app.
 
 ## Build from source
 
